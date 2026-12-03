@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, Search, RefreshCw } from 'lucide-react';
 import { useStock } from '../hooks/useStock';
+import { ContainerCard } from './ContainerCard';
 
 export function StockPage() {
   const { data, loading, error, lastUpdated, refresh } = useStock();
@@ -36,7 +37,7 @@ export function StockPage() {
   }, [data, search, selectedContainer]);
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-6 py-16">
+    <main className="mx-auto min-h-screen max-w-7xl px-4 py-10 sm:px-6 sm:py-16">
 
       {/* HEADER */}
       <div className="mb-10">
@@ -138,61 +139,21 @@ export function StockPage() {
         </div>
       )}
 
-      {/* DAFTAR SELURUH STOCK */}
+      {/* HORIZONTAL SLIDER */}
       {!error && (
         <>
           {filteredData.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-5 scrollbar-thin scrollbar-thumb-charcoal/20 scrollbar-track-transparent">
+
               {filteredData.map((group) => (
-                <section
+                <div
                   key={group.name}
-                  className="overflow-hidden rounded-2xl border border-charcoal/10 bg-white"
+                  className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]"
                 >
-                  <div className="flex items-center justify-between border-b border-charcoal/10 bg-cream/60 px-6 py-4">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-muted">
-                        Container
-                      </p>
-
-                      <h2 className="font-display text-2xl font-bold uppercase text-deep-green">
-                        {group.name}
-                      </h2>
-                    </div>
-
-                    <div className="text-right">
-                      <p className="text-[10px] uppercase tracking-widest text-muted">
-                        Total
-                      </p>
-                      <p className="font-display text-xl font-bold text-deep-green">
-                        {group.totalQty}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="divide-y divide-charcoal/5">
-                    {group.items.map((item) => (
-                      <div
-                        key={`${group.name}-${item.code}`}
-                        className="flex items-center justify-between gap-4 px-6 py-3.5"
-                      >
-                        <div className="flex min-w-0 items-center gap-4">
-                          <span className="inline-flex min-w-[64px] justify-center rounded-md bg-deep-green px-2 py-1 text-xs font-bold uppercase text-cream">
-                            {item.code}
-                          </span>
-
-                          <span className="truncate text-sm text-charcoal">
-                            {item.description}
-                          </span>
-                        </div>
-
-                        <span className="font-display text-lg font-semibold text-olive">
-                          {item.qty}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </section>
+                  <ContainerCard group={group} />
+                </div>
               ))}
+
             </div>
           ) : (
             !loading && (
