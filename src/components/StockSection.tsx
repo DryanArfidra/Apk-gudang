@@ -8,11 +8,13 @@ export function StockSection() {
   const { data, loading, error, lastUpdated, refresh } = useStock();
 
   return (
-    <section id="stock" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
-
+    <section
+      id="stock"
+      className="mx-auto w-full max-w-7xl min-w-0 scroll-mt-24 overflow-x-hidden px-4 py-16 sm:px-6 sm:py-24"
+    >
       {/* HEADER */}
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">
             Rekap Kontainer
           </p>
@@ -50,7 +52,7 @@ export function StockSection() {
 
       {/* LOADING */}
       {loading && !data.length && (
-        <div className="flex gap-4 overflow-hidden pb-5">
+        <div className="flex w-full min-w-0 gap-4 overflow-hidden pb-5">
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
@@ -71,17 +73,19 @@ export function StockSection() {
 
       {/* HORIZONTAL SLIDER */}
       {!error && data.length > 0 && (
-        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-5 scrollbar-thin scrollbar-thumb-charcoal/20 scrollbar-track-transparent">
+        <div className="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden">
+          <div className="flex w-full min-w-0 snap-x snap-mandatory gap-4 overflow-visible pb-5">
 
-          {data.map((g) => (
-            <div
-              key={g.name}
-              className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]"
-            >
-              <ContainerCard group={g} />
-            </div>
-          ))}
+            {data.map((g) => (
+              <div
+                key={g.name}
+                className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]"
+              >
+                <ContainerCard group={g} />
+              </div>
+            ))}
 
+          </div>
         </div>
       )}
 
@@ -101,7 +105,6 @@ export function StockSection() {
           </a>
         </div>
       )}
-
     </section>
   );
 }

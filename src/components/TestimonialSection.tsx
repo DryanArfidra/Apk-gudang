@@ -12,12 +12,15 @@ export function TestimonialSection() {
   const [playing, setPlaying] = useState<string | null>(null);
 
   return (
-    <section id="testimoni" className="bg-cream/50 py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section
+      id="testimoni"
+      className="w-full min-w-0 overflow-x-hidden bg-cream/50 py-24"
+    >
+      <div className="mx-auto w-full max-w-7xl min-w-0 px-6">
 
         {/* HEADER */}
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">
               Video Review
             </p>
@@ -46,11 +49,11 @@ export function TestimonialSection() {
 
         {/* LOADING */}
         {loading && !data.length && (
-          <div className="flex snap-x snap-mandatory gap-4 overflow-hidden pb-5">
+          <div className="flex w-full min-w-0 gap-4 overflow-hidden pb-5">
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]"
+                className="w-[85%] shrink-0 sm:w-[48%] lg:w-[32%]"
               >
                 <SkeletonCard />
               </div>
@@ -67,20 +70,22 @@ export function TestimonialSection() {
 
         {/* HORIZONTAL SLIDER */}
         {!error && data.length > 0 && (
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-5 scrollbar-thin scrollbar-thumb-charcoal/20 scrollbar-track-transparent">
+          <div className="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden">
+            <div className="flex w-full min-w-0 snap-x snap-mandatory gap-4 overflow-visible pb-5">
 
-            {data.map((t) => (
-              <div
-                key={t.id}
-                className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]"
-              >
-                <TestimonialCard
-                  item={t}
-                  onPlay={setPlaying}
-                />
-              </div>
-            ))}
+              {data.map((t) => (
+                <div
+                  key={t.id}
+                  className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]"
+                >
+                  <TestimonialCard
+                    item={t}
+                    onPlay={setPlaying}
+                  />
+                </div>
+              ))}
 
+            </div>
           </div>
         )}
 
