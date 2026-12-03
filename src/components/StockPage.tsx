@@ -2,7 +2,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, Search, RefreshCw } from 'lucide-react';
 import { useStock } from '../hooks/useStock';
-import { ContainerCard } from './ContainerCard';
 
 export function StockPage() {
   const { data, loading, error, lastUpdated, refresh } = useStock();
@@ -139,32 +138,77 @@ export function StockPage() {
         </div>
       )}
 
-      {/* HORIZONTAL SLIDER */}
-      {!error && (
+      {/* DAFTAR SELURUH STOCK */}
+      {!error && !loading && (
         <>
           {filteredData.length > 0 ? (
-            <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-5 scrollbar-thin scrollbar-thumb-charcoal/20 scrollbar-track-transparent">
+            <div className="space-y-10">
 
               {filteredData.map((group) => (
-                <div
+                <section
                   key={group.name}
-                  className="w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]"
+                  className="border-b border-charcoal/15 pb-8"
                 >
-                  <ContainerCard group={group} />
-                </div>
+
+                  {/* HEADER CONTAINER */}
+                  <div className="mb-4 flex items-center justify-between border-b border-charcoal/10 pb-4">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-muted">
+                        Container
+                      </p>
+
+                      <h2 className="mt-1 font-display text-2xl font-bold uppercase text-deep-green sm:text-3xl">
+                        {group.name}
+                      </h2>
+                    </div>
+
+                    <div className="text-right">
+                      <p className="text-[10px] uppercase tracking-widest text-muted">
+                        Total Qty
+                      </p>
+
+                      <p className="font-display text-2xl font-bold text-deep-green">
+                        {group.totalQty}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* DAFTAR BARANG */}
+                  <div className="divide-y divide-charcoal/5">
+                    {group.items.map((item) => (
+                      <div
+                        key={`${group.name}-${item.code}`}
+                        className="flex items-center justify-between gap-4 py-3"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="inline-flex min-w-[64px] shrink-0 justify-center rounded-md bg-deep-green px-2 py-1 text-xs font-bold uppercase tracking-wider text-cream">
+                            {item.code}
+                          </span>
+
+                          <span className="text-sm text-charcoal">
+                            {item.description}
+                          </span>
+                        </div>
+
+                        <span className="shrink-0 font-display text-lg font-semibold text-olive">
+                          {item.qty}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                </section>
               ))}
 
             </div>
           ) : (
-            !loading && (
-              <div className="rounded-2xl border border-charcoal/10 bg-white p-10 text-center">
-                <p className="text-sm text-muted">
-                  {data.length === 0
-                    ? 'Belum ada data stock yang dipublikasikan.'
-                    : 'Barang yang kamu cari tidak ditemukan.'}
-                </p>
-              </div>
-            )
+            <div className="rounded-2xl border border-charcoal/10 bg-white p-10 text-center">
+              <p className="text-sm text-muted">
+                {data.length === 0
+                  ? 'Belum ada data stock yang dipublikasikan.'
+                  : 'Barang yang kamu cari tidak ditemukan.'}
+              </p>
+            </div>
           )}
         </>
       )}
