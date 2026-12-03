@@ -1,0 +1,95 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
+import { useTestimonials } from '../hooks/useTestimonials';
+import { TestimonialCard } from '../components/TestimonialCard';
+import { VideoModal } from '../components/VideoModal';
+import { ErrorState, SkeletonCard } from '../components/LoadingState';
+
+const PAGE_SIZE = 9;
+
+export function TestimonialsPage() {
+  const { data, loading, error, refresh } = useTestimonials();
+  const [playing, setPlaying] = useState<string | null>(null);
+  const [code, setCode] = useState<string>('');
+  const [query, setQuery] = useState('');
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  const codes = useMemo(() => {
+    return Array.from(new Set(data.map((t) => t.code))).sort();
+  }, [data]);
+
+  const filtered = useMemo(() => {
+    const q = query.toLowerCase();
+    return data.filter((t) =>
+      (!code || t.code === code) &&
+      (!q ||
+        t.title.toLowerCase().includes(q) ||
+        t.caption.toLowerCase().includes(q) ||
+        t.code.toLowerCase().includes(q))
+    );
+  }, [data, code, query]);
+
+  return (
+    <main className="min-h-screen bg-warm-white pt-28">
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">Gallery</p>
+        <h1 className="mt-2 font-display text-5xl font-bold uppercase tracking-tight text-deep-green sm:text-6xl">
+          Semua Testimoni
+        </h1>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="relative flex-1 min-w-[220px]">
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+            <input
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setVisible(PAGE_SIZE); }}
+              placeholder="Cari video..."
+              className="w-full rounded-full border border-charcoal/15 bg-white py-2.5 pl-11 pr-4 text-sm outline-none transition focus:border-deep-green"
+            />
+          </div>
+          <select
+            value={code}
+            onChange={(e) => { setCode(e.target.value); setVisible(PAGE_SIZE); }}
+            className="rounded-full border border-charcoal/15 bg-white px-4 py-2.5 text-sm outline-none"
+          >
+            <option value="">Semua Kode</option>
+            {codes.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
+
+        {error && <div className="mt-8"><ErrorState message={error} onRetry={refresh} /></div>}
+
+        {loading && !data.length && (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard />
+          </div>
+        )}
+
+        {!loading && filtered.length === 0 && (
+          <p className="mt-16 text-center text-sm text-muted">Tidak ada video yang cocok.</p>
+        )}
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.slice(0, visible).map((t) => (
+            <TestimonialCard key={t.id} item={t} onPlay={setPlaying} />
+          ))}
+        </div>
+
+        {visible < filtered.length && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setVisible((v) => v + PAGE_SIZE)}
+              className="rounded-full bg-deep-green px-8 py-3 text-xs font-semibold uppercase tracking-wider text-cream transition hover:bg-olive"
+            >
+              Load More
+            </button>
+          </div>
+        )}
+      </div>
+
+      {playing && <VideoModal url={playing} onClose={() => setPlaying(null)} />}
+    </main>
+  );
+}

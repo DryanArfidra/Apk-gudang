@@ -1,0 +1,80 @@
+
+/**
+ * ============================================================
+ *  ALIAN — SITE CONFIGURATION
+ *  Semua pengaturan website ada di sini.
+ * ============================================================
+ */
+
+export const siteConfig = {
+  // =========================
+// BRAND
+// =========================
+brand: 'ALIAN',
+brandSymbol: 'ALN',
+brandSub: 'BENMEST',
+brandSubLine: 'PREMIUM',
+tagline: 'BEYOND THE BALE.',
+description: 'Pilihan ball import untuk kebutuhan usaha dan bisnis Anda.',
+
+// =========================
+// BRAND COLORS
+// =========================
+brandColor: '#0B1F33',
+
+  // =========================
+  // WHATSAPP
+  // Nomor format internasional, tanpa + atau spasi
+  // =========================
+  whatsappNumber: '6285602309570',
+
+  whatsappMessage:
+    'Halo ALIAN, saya melihat website ALIAN dan ingin bertanya mengenai ball import yang tersedia.',
+
+  // =========================
+  // SOCIAL MEDIA
+  // Ganti jika username akun resmi berbeda
+  // =========================
+  instagramUrl: 'https://www.instagram.com/alian/',
+  tiktokUrl: 'https://www.tiktok.com/@alianbenmest_premium?lang=id-ID',
+
+  // =========================
+  // LOCATION
+  // =========================
+  location: 'Indonesia',
+
+  // =========================
+  // IMAGES
+  // File disimpan di folder public/images/
+  // =========================
+  heroImage: '/images/hero-alian.jpeg',
+  aboutImage: '/images/about.jpg',
+
+  // =========================
+  // GOOGLE SHEETS
+  // Masukkan URL CSV hasil Publish to web
+  // Kosongkan jika belum tersedia
+  // =========================
+  stockSheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrQ3pVZNhFQRMEVrAuLcGgd_ok1qEW4N_CjpFLm1ILBuG6MMjpFOgBaoWUnhUD-vbAMVnJ8fYdiw2X/pub?gid=0&single=true&output=csv',
+
+  testimonialSheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrQ3pVZNhFQRMEVrAuLcGgd_ok1qEW4N_CjpFLm1ILBuG6MMjpFOgBaoWUnhUD-vbAMVnJ8fYdiw2X/pub?gid=1467552313&single=true&output=csv',
+
+  // =========================
+  // AUTO REFRESH
+  // 5 menit
+  // =========================
+  refreshIntervalMs: 5 * 60 * 1000,
+} as const;
+
+
+// ============================================================
+// WHATSAPP LINK GENERATOR
+// ============================================================
+
+export const whatsappLink = (() => {
+  const base = `https://wa.me/${siteConfig.whatsappNumber}`;
+
+  return `${base}?text=${encodeURIComponent(
+    siteConfig.whatsappMessage
+  )}`;
+})();
