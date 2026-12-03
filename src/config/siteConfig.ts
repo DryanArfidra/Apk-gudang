@@ -35,13 +35,13 @@ brandColor: '#0B1F33',
   // SOCIAL MEDIA
   // Ganti jika username akun resmi berbeda
   // =========================
-  instagramUrl: 'https://www.instagram.com/alian/',
+  instagramUrl: 'https://www.instagram.com/alian_benmest/',
   tiktokUrl: 'https://www.tiktok.com/@alianbenmest_premium?lang=id-ID',
 
   // =========================
   // LOCATION
   // =========================
-  location: 'Indonesia',
+  location: 'https://www.google.com/maps/place/Mekar+Mulya,+Kec.+Panyileukan,+Kota+Bandung,+Jawa+Barat/@-6.930375,107.6947251,1729m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e68c2cea25d564f:0xd6b719fdb6f5b2d4!8m2!3d-6.9324445!4d107.7014482!16s%2Fg%2F1hc0hl927?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D',
 
   // =========================
   // IMAGES
