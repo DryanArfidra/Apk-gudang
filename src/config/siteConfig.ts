@@ -55,9 +55,9 @@ brandColor: '#0B1F33',
   // Masukkan URL CSV hasil Publish to web
   // Kosongkan jika belum tersedia
   // =========================
-  stockSheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrQ3pVZNhFQRMEVrAuLcGgd_ok1qEW4N_CjpFLm1ILBuG6MMjpFOgBaoWUnhUD-vbAMVnJ8fYdiw2X/pub?gid=0&single=true&output=csv',
+  stockSheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTqIfDsre93loH5lxuVIgo3S35yB3Z3nfTITvFnT8CSX-s448WtyZMaHBZV_KSIq3imzgL27Pvgj_MV/pub?gid=663667285&single=true&output=csv',
 
-  testimonialSheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrQ3pVZNhFQRMEVrAuLcGgd_ok1qEW4N_CjpFLm1ILBuG6MMjpFOgBaoWUnhUD-vbAMVnJ8fYdiw2X/pub?gid=1467552313&single=true&output=csv',
+  testimonialSheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTqIfDsre93loH5lxuVIgo3S35yB3Z3nfTITvFnT8CSX-s448WtyZMaHBZV_KSIq3imzgL27Pvgj_MV/pub?gid=457251956&single=true&output=csv',
 
   // =========================
   // AUTO REFRESH
