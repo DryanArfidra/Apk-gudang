@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { useTestimonials } from '../hooks/useTestimonials';
@@ -14,14 +15,17 @@ export function TestimonialsPage() {
   const [query, setQuery] = useState('');
   const [visible, setVisible] = useState(PAGE_SIZE);
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const codes = useMemo(() => {
     return Array.from(new Set(data.map((t) => t.code))).sort();
   }, [data]);
 
   const filtered = useMemo(() => {
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase();
+
     return data.filter((t) =>
       (!code || t.code === code) &&
       (!q ||
@@ -31,53 +35,103 @@ export function TestimonialsPage() {
     );
   }, [data, code, query]);
 
+  // Saat mencari, tampilkan seluruh hasil yang cocok.
+  // Saat tidak mencari, gunakan sistem Load More.
+  const isSearching = query.trim().length > 0;
+
+  const displayed = isSearching
+    ? filtered
+    : filtered.slice(0, visible);
+
   return (
     <main className="min-h-screen bg-warm-white pt-28">
       <div className="mx-auto max-w-7xl px-6 py-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">Gallery</p>
+
+        {/* HEADER */}
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">
+          Gallery
+        </p>
+
         <h1 className="mt-2 font-display text-5xl font-bold uppercase tracking-tight text-deep-green sm:text-6xl">
           Semua Testimoni
         </h1>
 
+        {/* SEARCH & FILTER */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+          <div className="relative min-w-[220px] flex-1">
+            <Search
+              size={16}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+            />
+
             <input
               value={query}
-              onChange={(e) => { setQuery(e.target.value); setVisible(PAGE_SIZE); }}
-              placeholder="Cari video..."
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setVisible(PAGE_SIZE);
+              }}
+              placeholder="Cari kode, judul, atau caption..."
               className="w-full rounded-full border border-charcoal/15 bg-white py-2.5 pl-11 pr-4 text-sm outline-none transition focus:border-deep-green"
             />
           </div>
+
           <select
             value={code}
-            onChange={(e) => { setCode(e.target.value); setVisible(PAGE_SIZE); }}
+            onChange={(e) => {
+              setCode(e.target.value);
+              setVisible(PAGE_SIZE);
+            }}
             className="rounded-full border border-charcoal/15 bg-white px-4 py-2.5 text-sm outline-none"
           >
             <option value="">Semua Kode</option>
-            {codes.map((c) => <option key={c} value={c}>{c}</option>)}
+
+            {codes.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
           </select>
         </div>
 
-        {error && <div className="mt-8"><ErrorState message={error} onRetry={refresh} /></div>}
-
-        {loading && !data.length && (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard />
+        {/* ERROR */}
+        {error && (
+          <div className="mt-8">
+            <ErrorState message={error} onRetry={refresh} />
           </div>
         )}
 
-        {!loading && filtered.length === 0 && (
-          <p className="mt-16 text-center text-sm text-muted">Tidak ada video yang cocok.</p>
+        {/* LOADING */}
+        {loading && !data.length && (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <SkeletonCard />
+            <SkeletonCard />
+            <SkeletonCard />
+            <SkeletonCard />
+            <SkeletonCard />
+            <SkeletonCard />
+          </div>
         )}
 
+        {/* EMPTY SEARCH RESULT */}
+        {!loading && filtered.length === 0 && (
+          <p className="mt-16 text-center text-sm text-muted">
+            Tidak ada video yang cocok dengan pencarian kamu.
+          </p>
+        )}
+
+        {/* TESTIMONIAL GRID */}
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.slice(0, visible).map((t) => (
-            <TestimonialCard key={t.id} item={t} onPlay={setPlaying} />
+          {displayed.map((t) => (
+            <TestimonialCard
+              key={t.id}
+              item={t}
+              onPlay={setPlaying}
+            />
           ))}
         </div>
 
-        {visible < filtered.length && (
+        {/* LOAD MORE */}
+        {!isSearching && visible < filtered.length && (
           <div className="mt-12 text-center">
             <button
               onClick={() => setVisible((v) => v + PAGE_SIZE)}
@@ -87,9 +141,16 @@ export function TestimonialsPage() {
             </button>
           </div>
         )}
+
       </div>
 
-      {playing && <VideoModal url={playing} onClose={() => setPlaying(null)} />}
+      {/* VIDEO MODAL */}
+      {playing && (
+        <VideoModal
+          url={playing}
+          onClose={() => setPlaying(null)}
+        />
+      )}
     </main>
   );
 }
