@@ -15,6 +15,8 @@ export function StockPage() {
   );
 
   const filteredData = useMemo(() => {
+    const keyword = search.trim().toLowerCase();
+
     return data
       .filter((group) =>
         selectedContainer === 'Semua'
@@ -23,30 +25,28 @@ export function StockPage() {
       )
       .map((group) => ({
         ...group,
-        items: group.items.filter((item) => {
-          const keyword = search.toLowerCase();
-
-          return (
+        items: group.items
+          .filter((item) =>
             item.code.toLowerCase().includes(keyword) ||
             item.description.toLowerCase().includes(keyword)
-          );
-        }),
+          )
+          .sort((a, b) => b.qty - a.qty),
       }))
       .filter((group) => group.items.length > 0);
   }, [data, search, selectedContainer]);
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-4 py-10 sm:px-6 sm:py-16">
+    <main className="mx-auto min-h-screen max-w-7xl px-4 pb-10 pt-16 sm:px-6 sm:pt-18 sm:pb-16">
 
       {/* HEADER */}
       <div className="mb-10">
         <a
-          href="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-deep-green"
-        >
-          <ArrowLeft size={16} />
-          Kembali ke Beranda
-        </a>
+        href="/"
+        className="mb-6 inline-flex min-h-10 items-center gap-2 rounded-lg border border-charcoal/10 bg-white px-4 py-2 text-xs font-semibold text-deep-green shadow-sm transition hover:border-deep-green hover:bg-deep-green hover:text-cream sm:mb-8 sm:text-sm"
+      >
+        <ArrowLeft size={16} />
+        Kembali ke Beranda
+      </a>
 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -143,7 +143,6 @@ export function StockPage() {
         <>
           {filteredData.length > 0 ? (
             <div className="space-y-10">
-
               {filteredData.map((group) => (
                 <section
                   key={group.name}
@@ -175,31 +174,62 @@ export function StockPage() {
 
                   {/* DAFTAR BARANG */}
                   <div className="divide-y divide-charcoal/5">
-                    {group.items.map((item) => (
-                      <div
-                        key={`${group.name}-${item.code}`}
-                        className="flex items-center justify-between gap-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <span className="inline-flex min-w-[64px] shrink-0 justify-center rounded-md bg-deep-green px-2 py-1 text-xs font-bold uppercase tracking-wider text-cream">
-                            {item.code}
-                          </span>
+                    {group.items.map((item) => {
+                      const isEmpty = item.qty <= 0;
 
-                          <span className="text-sm text-charcoal">
-                            {item.description}
-                          </span>
+                      return (
+                        <div
+                          key={`${group.name}-${item.code}`}
+                          className={`flex items-center justify-between gap-4 px-3 py-3 ${
+                            isEmpty ? 'rounded-lg bg-red-50/80' : ''
+                          }`}
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span
+                              className={`inline-flex min-w-[64px] shrink-0 justify-center rounded-md px-2 py-1 text-xs font-bold uppercase tracking-wider ${
+                                isEmpty
+                                  ? 'bg-red-100 text-red-600 line-through'
+                                  : 'bg-deep-green text-cream'
+                              }`}
+                            >
+                              {item.code}
+                            </span>
+
+                            <span
+                              className={`truncate text-sm ${
+                                isEmpty
+                                  ? 'text-red-500 line-through'
+                                  : 'text-charcoal'
+                              }`}
+                              title={item.description}
+                            >
+                              {item.description}
+                            </span>
+                          </div>
+
+                          <div className="flex shrink-0 items-center gap-2">
+                            {isEmpty && (
+                              <span className="rounded-full bg-red-100 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-red-600">
+                                Habis
+                              </span>
+                            )}
+
+                            <span
+                              className={`font-display text-lg font-bold ${
+                                isEmpty
+                                  ? 'text-red-600 line-through'
+                                  : 'text-olive'
+                              }`}
+                            >
+                              {item.qty}
+                            </span>
+                          </div>
                         </div>
-
-                        <span className="shrink-0 font-display text-lg font-semibold text-olive">
-                          {item.qty}
-                        </span>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
-
                 </section>
               ))}
-
             </div>
           ) : (
             <div className="rounded-2xl border border-charcoal/10 bg-white p-10 text-center">

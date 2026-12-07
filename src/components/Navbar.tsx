@@ -34,41 +34,61 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solid
-          ? 'border-b border-white/10 bg-deep-green/95 shadow-sm backdrop-blur-md'
+          ? 'border-b border-white/10 bg-[#09182B]/95 shadow-lg backdrop-blur-md'
           : 'bg-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-[58px] max-w-7xl items-center justify-between px-5 sm:px-6 md:h-[68px]">
+      <nav className="mx-auto flex h-[56px] max-w-7xl items-center justify-between px-5 sm:px-6 md:h-[64px]">
 
         {/* LOGO */}
+        
         <Link
           to="/"
-          className="font-display text-base font-bold uppercase tracking-widest text-cream transition hover:opacity-80 md:text-xl"
+          className={`font-display text-sm font-bold uppercase tracking-widest transition-colors duration-300 md:text-lg ${
+            solid
+              ? 'text-[#F5F0E5] hover:text-white'
+              : 'text-[#102642] hover:text-[#09182B]'
+          }`}
         >
           {siteConfig.brand}
         </Link>
 
+
         {/* MENU DESKTOP */}
         <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
-          {links.map((l) => (
-            <li key={l.to}>
-              <Link
-                to={l.to}
-                className="text-sm font-medium text-cream/80 transition hover:text-cream"
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
+          {links.map((l) => {
+            const active = pathname === l.to;
+
+            return (
+              <li key={l.to}>
+                <Link
+                  to={l.to}
+                  className={`relative py-2 text-sm font-medium transition-colors duration-200 ${
+                    active
+                      ? 'text-[#F5F0E5]'
+                      : 'text-[#F5F0E5]/70 hover:text-[#D6A900]'
+                  }`}
+                >
+                  {l.label}
+
+                  {active && (
+                    <span className="absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-[#D6A900]" />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         {/* ACTION */}
         <div className="flex items-center gap-2">
+
+          {/* WHATSAPP DESKTOP */}
           <a
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-cream px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-deep-green transition hover:bg-white md:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-[#F5F0E5] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#09182B] transition duration-300 hover:bg-white md:inline-flex"
           >
             <MessageCircle size={14} />
             WhatsApp
@@ -76,7 +96,7 @@ export function Navbar() {
 
           {/* MOBILE MENU BUTTON */}
           <button
-            className="rounded-lg p-2 text-cream transition hover:bg-white/10 lg:hidden"
+            className="rounded-lg p-2 text-[#F5F0E5] transition hover:bg-white/10 hover:text-[#D6A900] lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={open}
@@ -88,26 +108,36 @@ export function Navbar() {
 
       {/* MENU MOBILE DAN TABLET */}
       {open && (
-        <div className="border-t border-white/10 bg-deep-green shadow-lg lg:hidden">
+        <div className="border-t border-white/10 bg-[#09182B] shadow-xl lg:hidden">
           <ul className="mx-auto flex max-w-7xl flex-col px-5 py-3 sm:px-6">
-            {links.map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-sm font-medium text-cream/90 transition hover:bg-white/10 hover:text-cream"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
 
+            {links.map((l) => {
+              const active = pathname === l.to;
+
+              return (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    onClick={() => setOpen(false)}
+                    className={`block rounded-lg px-3 py-3 text-sm font-medium transition duration-200 ${
+                      active
+                        ? 'bg-white/[0.06] text-[#D6A900]'
+                        : 'text-[#F5F0E5]/85 hover:bg-white/[0.06] hover:text-[#D6A900]'
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              );
+            })}
+
+            {/* WHATSAPP MOBILE */}
             <li className="pt-3">
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-deep-green"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F5F0E5] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#09182B] transition hover:bg-white"
               >
                 <MessageCircle size={14} />
                 WhatsApp

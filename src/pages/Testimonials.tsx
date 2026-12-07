@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Search, ArrowLeft } from 'lucide-react';
 import { useTestimonials } from '../hooks/useTestimonials';
 import { TestimonialCard } from '../components/TestimonialCard';
 import { VideoModal } from '../components/VideoModal';
@@ -44,20 +45,29 @@ export function TestimonialsPage() {
     : filtered.slice(0, visible);
 
   return (
-    <main className="min-h-screen bg-warm-white pt-28">
-      <div className="mx-auto max-w-7xl px-6 py-12">
+    <main className="min-h-screen bg-warm-white pt-10 sm:pt-10">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+
+        {/* KEMBALI KE BERANDA */}
+        <Link
+          to="/"
+          className="mb-6 inline-flex min-h-10 items-center gap-2 rounded-lg border border-charcoal/10 bg-white px-4 py-2 text-xs font-semibold text-deep-green shadow-sm transition hover:border-deep-green hover:bg-deep-green hover:text-cream sm:mb-8 sm:text-sm"
+        >
+          <ArrowLeft size={16} />
+          Kembali ke Beranda
+        </Link>
 
         {/* HEADER */}
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">
           Gallery
         </p>
 
-        <h1 className="mt-2 font-display text-5xl font-bold uppercase tracking-tight text-deep-green sm:text-6xl">
+        <h1 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-deep-green sm:text-6xl">
           Semua Testimoni
         </h1>
 
         {/* SEARCH & FILTER */}
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
           <div className="relative min-w-[220px] flex-1">
             <Search
               size={16}

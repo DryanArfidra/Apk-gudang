@@ -30,26 +30,59 @@ export function ContainerCard({ group }: { group: ContainerGroup }) {
 
       {/* DAFTAR BARANG */}
       <ul className="min-h-0 flex-1 divide-y divide-charcoal/5 overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-charcoal/20 scrollbar-track-transparent">
-        {group.items.map((item) => (
-          <li
-            key={`${group.name}-${item.code}`}
-            className="flex items-center justify-between gap-4 px-6 py-3.5"
-          >
-            <div className="flex min-w-0 items-center gap-4">
-              <span className="inline-flex min-w-[64px] shrink-0 justify-center rounded-md bg-deep-green px-2 py-1 text-xs font-bold uppercase tracking-wider text-cream">
-                {item.code}
-              </span>
+        {group.items.map((item) => {
+          const isEmpty = item.qty <= 0;
 
-              <span className="truncate text-sm text-charcoal">
-                {item.description}
-              </span>
-            </div>
+          return (
+            <li
+              key={`${group.name}-${item.code}`}
+              className={`flex items-center justify-between gap-4 px-6 py-3.5 transition ${
+                isEmpty ? 'bg-red-50/80' : ''
+              }`}
+            >
+              <div className="flex min-w-0 items-center gap-4">
+                <span
+                  className={`inline-flex min-w-[64px] shrink-0 justify-center rounded-md px-2 py-1 text-xs font-bold uppercase tracking-wider ${
+                    isEmpty
+                      ? 'bg-red-100 text-red-600 line-through'
+                      : 'bg-deep-green text-cream'
+                  }`}
+                >
+                  {item.code}
+                </span>
 
-            <span className="shrink-0 font-display text-lg font-semibold text-olive">
-              {item.qty}
-            </span>
-          </li>
-        ))}
+                <span
+                  className={`truncate text-sm ${
+                    isEmpty
+                      ? 'text-red-500 line-through'
+                      : 'text-charcoal'
+                  }`}
+                  title={item.description}
+                >
+                  {item.description}
+                </span>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                {isEmpty && (
+                  <span className="rounded-full bg-red-100 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-red-600">
+                    Habis
+                  </span>
+                )}
+
+                <span
+                  className={`font-display text-lg font-bold ${
+                    isEmpty
+                      ? 'text-red-600 line-through'
+                      : 'text-olive'
+                  }`}
+                >
+                  {item.qty}
+                </span>
+              </div>
+            </li>
+          );
+        })}
       </ul>
 
       {/* FOOTER */}

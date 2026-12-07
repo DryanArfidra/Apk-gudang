@@ -1,3 +1,4 @@
+
 import { fetchCsv } from '../utils/csvParser';
 import { siteConfig } from '../config/siteConfig';
 import type { ContainerGroup, ContainerStock } from '../types';
@@ -14,19 +15,28 @@ function groupStock(rows: Record<string, string>[]): ContainerGroup[] {
     .filter((s) => s.containerName && s.code);
 
   const map = new Map<string, ContainerStock[]>();
-  for (const s of items) {
-    if (!map.has(s.containerName)) map.set(s.containerName, []);
-    map.get(s.containerName)!.push(s);
+
+  for (const item of items) {
+    if (!map.has(item.containerName)) {
+      map.set(item.containerName, []);
+    }
+
+    map.get(item.containerName)!.push(item);
   }
 
   return Array.from(map.entries())
-    .map(([name, its]) => ({
-      name,
-      items: its,
-      totalQty: its.reduce((sum, x) => sum + x.qty, 0),
-    }))
-    // Natural sort "Kontainer 01" < "Kontainer 02" < ...
-    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    .map(([name, its]) => {
+      // Urutkan barang: stock terbanyak ke paling sedikit
+      const sortedItems = [...its].sort((a, b) => b.qty - a.qty);
+
+      return {
+        name,
+        items: sortedItems,
+        totalQty: sortedItems.reduce((sum, item) => sum + item.qty, 0),
+      };
+    })
+    // Urutkan kontainer berdasarkan total stock terbanyak
+    .sort((a, b) => b.totalQty - a.totalQty);
 }
 
 export async function fetchStock(): Promise<ContainerGroup[]> {
