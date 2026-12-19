@@ -6,7 +6,6 @@ import {
   Package,
   Boxes,
   Filter,
-  ArrowDown,
 } from 'lucide-react';
 
 import { useStock } from '../hooks/useStock';
