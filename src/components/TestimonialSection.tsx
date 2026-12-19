@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
@@ -14,25 +13,25 @@ export function TestimonialSection() {
   return (
     <section
       id="testimoni"
-      className="w-full min-w-0 overflow-x-hidden bg-cream/50 py-24"
+      className="w-full min-w-0 overflow-x-hidden bg-[#1E344D] py-20 sm:py-24"
     >
       <div className="mx-auto w-full max-w-7xl min-w-0 px-6">
 
         {/* HEADER */}
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#AAB9CA]">
               Video Review
             </p>
 
-            <h2 className="mt-2 font-display text-5xl font-bold uppercase tracking-tight text-deep-green sm:text-6xl">
+            <h2 className="mt-2 font-display text-5xl font-bold uppercase tracking-tight text-[#E7EDF4] sm:text-6xl">
               Testimoni
             </h2>
           </div>
 
           <Link
             to="/testimoni"
-            className="inline-flex items-center gap-2 rounded-full border border-deep-green/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-deep-green transition hover:bg-deep-green hover:text-cream"
+            className="inline-flex items-center gap-2 rounded-full border border-[#526780] bg-[#263E59] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#E7EDF4] transition hover:bg-[#344D68]"
           >
             Lihat Semua Testimoni
             <ArrowRight size={14} />
@@ -63,7 +62,7 @@ export function TestimonialSection() {
 
         {/* EMPTY STATE */}
         {!loading && !error && data.length === 0 && (
-          <p className="rounded-2xl border border-charcoal/10 bg-white p-10 text-center text-sm text-muted">
+          <p className="rounded-2xl border border-[#344D68] bg-[#263E59] p-10 text-center text-sm text-[#AAB9CA]">
             Belum ada testimoni yang tersedia.
           </p>
         )}

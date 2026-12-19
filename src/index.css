@@ -1,32 +1,178 @@
 @import "tailwindcss";
 
-@theme {
-  --color-deep-green: #14251B;
-  --color-olive: #314632;
-  --color-cream: #F3EFE4;
-  --color-warm-white: #FAF8F2;
-  --color-charcoal: #20231F;
-  --color-muted: #77776F;
+/* ========================================
+   ALIAN BENMEST PREMIUM
+   DARK SLATE NAVY THEME
+======================================== */
 
+@theme {
+  /* WARNA UTAMA */
+  --color-deep-green: #172A42;
+  --color-olive: #263E59;
+  --color-cream: #E7EDF4;
+
+  /* BACKGROUND */
+  --color-warm-white: #172A42;
+  --color-charcoal: #172A42;
+
+  /* TEKS */
+  --color-muted: #AAB9CA;
+
+  /* NAVY SLATE */
+  --color-navy: #172A42;
+  --color-navy-section: #1E344D;
+  --color-navy-card: #263E59;
+  --color-navy-light: #344D68;
+  --color-navy-border: #526780;
+
+  /* AKSEN GOLD */
+  --color-gold: #D6B34A;
+
+  /* FONT */
   --font-display: "Oswald", "Impact", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 }
 
+/* ========================================
+   GLOBAL BASE
+======================================== */
+
 @layer base {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    background-color: #172A42;
+  }
+
   body {
-    background: var(--color-warm-white);
-    color: var(--color-charcoal);
+    margin: 0;
+    min-height: 100vh;
+    background-color: #172A42;
+    color: #E7EDF4;
     font-family: var(--font-body);
   }
+
+  #root {
+    min-height: 100vh;
+    background-color: #172A42;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: #D6B34A;
+    color: #172A42;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #172A42;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #344D68;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #526780;
+  }
+
+  /* REDUCE MOTION */
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
+/* ========================================
+   CUSTOM UTILITIES
+======================================== */
+
 @layer utilities {
-  .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in-view { opacity: 1; transform: none; }
+
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* BACKGROUND */
+  .bg-navy {
+    background-color: #172A42;
+  }
+
+  .bg-navy-section {
+    background-color: #1E344D;
+  }
+
+  .bg-navy-card {
+    background-color: #263E59;
+  }
+
+  .bg-navy-light {
+    background-color: #344D68;
+  }
+
+  /* TEXT */
+  .text-navy {
+    color: #172A42;
+  }
+
+  .text-soft-white {
+    color: #E7EDF4;
+  }
+
+  .text-slate-muted {
+    color: #AAB9CA;
+  }
+
+  /* BORDER */
+  .border-navy {
+    border-color: #344D68;
+  }
+
+  .border-navy-light {
+    border-color: #526780;
+  }
+
+  /* GOLD ACCENT */
+  .text-gold {
+    color: #D6B34A;
+  }
+
+  .bg-gold {
+    background-color: #D6B34A;
+  }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
 }

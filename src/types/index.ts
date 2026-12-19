@@ -1,4 +1,6 @@
 
+export type StockStatus = 'READY' | 'INCOMING';
+
 export interface ContainerStock {
   containerName: string;
   code: string;
@@ -10,6 +12,7 @@ export interface ContainerGroup {
   name: string;
   items: ContainerStock[];
   totalQty: number;
+  status: StockStatus;
 }
 
 export interface Testimonial {

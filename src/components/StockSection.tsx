@@ -1,4 +1,3 @@
-
 import { RefreshCw, ArrowRight } from 'lucide-react';
 import { useStock } from '../hooks/useStock';
 import { ContainerCard } from './ContainerCard';
@@ -15,18 +14,18 @@ export function StockSection() {
       {/* HEADER */}
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-olive">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#AAB9CA]">
             Rekap Kontainer
           </p>
 
-          <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-deep-green sm:text-6xl">
+          <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-[#E7EDF4] sm:text-6xl">
             Stock Hari Ini
           </h2>
         </div>
 
         <div className="flex items-center gap-3">
           {lastUpdated && (
-            <span className="text-xs text-muted">
+            <span className="text-xs text-[#AAB9CA]">
               Diperbarui {lastUpdated.toLocaleTimeString('id-ID')}
             </span>
           )}
@@ -34,7 +33,7 @@ export function StockSection() {
           <button
             onClick={refresh}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-full border border-charcoal/20 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-charcoal transition hover:bg-charcoal hover:text-cream disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full border border-[#526780] bg-[#263E59] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#E7EDF4] transition hover:bg-[#344D68] disabled:opacity-50"
           >
             <RefreshCw
               size={13}
@@ -66,7 +65,7 @@ export function StockSection() {
 
       {/* EMPTY STATE */}
       {!loading && !error && data.length === 0 && (
-        <p className="rounded-2xl border border-charcoal/10 bg-white p-10 text-center text-sm text-muted">
+        <p className="rounded-2xl border border-[#344D68] bg-[#1E344D] p-10 text-center text-sm text-[#AAB9CA]">
           Belum ada data stock yang dipublikasikan.
         </p>
       )}
@@ -94,7 +93,7 @@ export function StockSection() {
         <div className="mt-8 flex justify-center">
           <a
             href="/stock"
-            className="group inline-flex items-center gap-3 rounded-full bg-deep-green px-8 py-4 text-xs font-semibold uppercase tracking-widest text-cream transition hover:bg-olive"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#263E59] px-8 py-4 text-xs font-semibold uppercase tracking-widest text-[#E7EDF4] ring-1 ring-[#526780] transition hover:bg-[#344D68]"
           >
             Lihat Seluruh Stock
 
