@@ -27,77 +27,110 @@ export function Hero() {
       {/* CONTENT */}
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-14 pt-28 sm:px-10 sm:pb-20 lg:px-16">
 
-        {/* BRAND LOGO HEADER */}
+        {/* BRAND IDENTITY */}
         <div
-          className="mb-14 flex items-center gap-3 sm:mb-20 sm:gap-5"
+          className="mb-12 flex items-center gap-3 sm:mb-16 sm:gap-5"
           style={{ color: siteConfig.brandColor }}
         >
 
-          <span className="font-display text-xl font-semibold tracking-[0.25em] sm:text-3xl">
-            {siteConfig.brand}
-          </span>
+          <div className="flex flex-col">
+            <span className="font-display text-xl font-bold uppercase tracking-[0.2em] sm:text-3xl">
+              {siteConfig.brand}
+            </span>
+
+            <span className="mt-1 text-[8px] font-semibold uppercase tracking-[0.35em] opacity-70 sm:text-[10px]">
+              IMPORTED FASHION
+            </span>
+          </div>
 
           {/* ALN SYMBOL */}
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border-[3px] sm:h-16 sm:w-16">
-            <span className="font-display text-xl font-bold tracking-tighter sm:text-2xl">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-current sm:h-14 sm:w-14">
+            <span className="font-display text-lg font-bold tracking-tighter sm:text-xl">
               {siteConfig.brandSymbol}
             </span>
           </div>
 
           {/* DIVIDER */}
-          <div
-            className="h-12 w-px"
-            style={{ backgroundColor: siteConfig.brandColor }}
-          />
+          <div className="h-11 w-px bg-current opacity-50" />
 
           {/* PREMIUM BRAND */}
-          <div className="font-display text-xs font-bold uppercase leading-tight tracking-[0.12em] sm:text-base">
+          <div className="font-display text-[11px] font-bold uppercase leading-[1.5] tracking-[0.18em] sm:text-sm">
             {siteConfig.brandSub}
             <br />
-            {siteConfig.brandSubLine}
+            <span className="tracking-[0.3em]">
+              {siteConfig.brandSubLine}
+            </span>
           </div>
 
         </div>
 
         {/* EYEBROW */}
-        <p
-          className="mb-5 text-xs font-bold uppercase tracking-[0.35em] sm:text-sm"
-          style={{ color: siteConfig.brandColor }}
-        >
-          IMPORT BALL · EST. 2024
-        </p>
+        <div className="mb-6 flex items-center gap-3">
+
+          <div className="h-px w-9 bg-[#F5F0E5]" />
+
+          <p
+            className="text-[10px] font-bold uppercase tracking-[0.3em] sm:text-xs"
+            style={{ color: siteConfig.brandColor }}
+          >
+            PUSAT BALL IMPORT PREMIUM
+          </p>
+
+        </div>
 
         {/* MAIN TITLE */}
-        <h1
-          className="font-display text-7xl font-black uppercase leading-[0.85] tracking-[-0.06em] sm:text-8xl lg:text-[10rem]"
-          style={{ color: siteConfig.brandColor }}
-        >
-          {siteConfig.brand}
-        </h1>
+        <div className="relative">
 
-        {/* SUBTITLE */}
-        <h2
-          className="mt-3 font-display text-2xl font-black uppercase italic tracking-wide sm:text-4xl lg:text-5xl"
-          style={{ color: siteConfig.brandColor }}
-        >
-          {siteConfig.brandSub} {siteConfig.brandSubLine}
-        </h2>
+          <h1
+            className="font-display text-[5rem] font-black uppercase leading-[0.78] tracking-[-0.065em] sm:text-8xl lg:text-[10rem]"
+            style={{
+              color: siteConfig.brandColor,
+              textShadow: '0 4px 18px rgba(0,0,0,0.08)',
+            }}
+          >
+            {siteConfig.brand}
+          </h1>
 
-        {/* DECORATIVE LINE */}
-        <div
-          className="mt-7 h-1 w-28"
-          style={{ backgroundColor: siteConfig.brandColor }}
-        />
+          {/* SUBTITLE */}
+          <h2
+            className="mt-5 font-display text-xl font-bold uppercase italic leading-tight tracking-[0.06em] sm:mt-6 sm:text-3xl lg:text-5xl"
+            style={{ color: siteConfig.brandColor }}
+          >
+            {siteConfig.brandSub}
+            <span className="ml-2 font-light not-italic tracking-[0.16em]">
+              {siteConfig.brandSubLine}
+            </span>
+          </h2>
+
+        </div>
+
+        {/* GOLD ACCENT */}
+        <div className="mt-7 flex items-center gap-3">
+          <div className="h-[3px] w-16 bg-[#F5F0E5]" />
+          <div className="h-[3px] w-5 bg-[#D6A900]" />
+        </div>
 
         {/* DESCRIPTION */}
-        <p
-          className="mt-7 max-w-xl text-sm font-medium leading-relaxed sm:text-lg"
-          style={{ color: siteConfig.brandColor }}
-        >
-          Pakaian import berkualitas dengan harga terbaik,
-          <br className="hidden sm:block" />
-          untuk gaya hidup lebih keren.
-        </p>
+        <div className="mt-7 max-w-lg">
+
+          <p
+            className="text-base font-semibold leading-relaxed sm:text-xl"
+            style={{ color: siteConfig.brandColor }}
+          >
+            Pilihan pakaian impor berkualitas,
+            <br className="hidden sm:block" />
+            untuk kebutuhan bisnis dan gaya yang lebih bernilai.
+          </p>
+
+          <p
+            className="mt-3 max-w-md text-xs font-medium leading-6 opacity-80 sm:text-sm"
+            style={{ color: siteConfig.brandColor }}
+          >
+            Temukan berbagai pilihan produk ball import
+            dengan informasi stok yang transparan.
+          </p>
+
+        </div>
 
         {/* BUTTONS */}
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
@@ -105,13 +138,17 @@ export function Hero() {
           {/* EXPLORE STOCK */}
           <a
             href="#stock"
-            className="inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-4 text-xs font-bold uppercase tracking-wider text-cream transition-all duration-300 hover:scale-105 sm:text-sm"
+            className="group inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-4 text-xs font-bold uppercase tracking-wider text-cream transition-all duration-300 hover:scale-105 sm:text-sm"
             style={{
               backgroundColor: siteConfig.brandColor,
             }}
           >
-            EXPLORE OUR STOCK
-            <ArrowRight size={18} />
+            LIHAT STOK KAMI
+
+            <ArrowRight
+              size={18}
+              className="transition-transform group-hover:translate-x-1"
+            />
           </a>
 
           {/* CONTACT WHATSAPP */}
@@ -126,7 +163,7 @@ export function Hero() {
             }}
           >
             <MessageCircle size={18} />
-            CONTACT ALIAN
+            HUBUNGI KAMI
           </a>
 
         </div>
@@ -149,7 +186,7 @@ export function Hero() {
             <ArrowDown size={22} className="animate-bounce" />
 
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]">
-              SCROLL
+              GULIR KE BAWAH
             </span>
           </a>
 
